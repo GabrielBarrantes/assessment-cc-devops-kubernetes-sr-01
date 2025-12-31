@@ -1,0 +1,53 @@
+image: node:20-alpine
+
+stages:
+  - install
+  - verify
+  - build
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+variables:
+  CI: "true"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+install_dependencies:
+  stage: install
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1h
+
+lint:
+  stage: verify
+  script:
+    - npm run lint
+  dependencies:
+    - install_dependencies
+
+test:
+  stage: verify
+  script:
+    - npm run test
+  dependencies:
+    - install_dependencies
+
+build:
+  stage: build
+  script:
+    - npm run build
+  dependencies:
+    - install_dependencies
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
