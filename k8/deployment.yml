@@ -1,10 +1,12 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: nginx-deployment
+  namespace: production
   labels:
     app: nginx
 spec:
+  serviceName: ingress-wildcard-host
   replicas: 3
   selector:
     matchLabels:

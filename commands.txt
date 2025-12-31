@@ -1,0 +1,26 @@
+git clone https://{GITHUB-TOKEN}@github.com/fullstacklabs/assessment-cc-devops-kubernetes-sr-01 --branch v4.0.0
+
+minikube start
+minikube addons enable ingress
+kubectl get pods -n ingress-nginx
+
+kubectl create namespace production
+kubectl get namespaces
+
+#fix yamls files
+
+kubectl apply -f k8/
+kubectl get all -n production
+
+minikube ip
+
+#kubectl port-forward svc/ingress-wildcard-host 8080:8080 -n production
+
+sudo nano /etc/hosts
+# add <MINIKUBE_IP>  fsl-challenge.me
+192.168.49.2
+
+# access the app
+curl http://fsl-challenge.me
+
+#kubectl port-forward svc/ingress-wildcard-host 8080:8080 -n production
